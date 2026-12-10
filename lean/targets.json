@@ -24,6 +24,30 @@
           "value": "这一猜想用最后一个加权卡塔兰数的分母确定整个部分和的既约分母。"
         }
       },
+      "review": {
+        "boundary_cases": "The starting index one gives a singleton sum with exponent zero and both denominators equal one.",
+        "correspondence": {
+          "conclusion": "The reduced denominator of the whole finite sum equals the reduced denominator of the nth weighted term.",
+          "correspondence": "The casts put the Catalan numbers in the rationals, Finset.Icc includes both ends, and Rat.den is applied to the two expressions in the source.",
+          "definitions": "A000108 gives ordinary Catalan numbers, COMMENTS defines the rational sum with weights 4 to the power 1−k, and FORMULA takes its reduced denominator.",
+          "hypotheses": "OFFSET starts at one and the signed formula applies to the sequence throughout its domain. The Lean premise 0 < n captures this domain.",
+          "reviewer": "site-review-aqzkJXy7CyNJ0Q5smGgfVUsszdFETqHiDKbcNIeRTCc",
+          "scope": "The target covers Groux’s whole positive-index conjecture. The adjacent entry signed by Staunton gives a separate formula involving A283208.",
+          "source_statement": "A120069 FORMULA records Groux’s conjecture that a(n) is the reduced denominator of the nth weighted Catalan term, with a(n) defined by the sum in COMMENTS."
+        },
+        "dependencies": "The statement uses Mathlib catalan, the inclusive finite interval, rational operations and Rat.den. The fixed Trureturing declaration proves the resulting equality.",
+        "domains": "Natural n constrained by 0 < n represents the positive integer indices. All weighted terms and their sum belong to the rational numbers.",
+        "evidence": {
+          "audit_sha256": "29f366cee2dd2d24f73711f98f1b67b8c970e137c5f57257ae31a7748efe8007",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d923c980c4e2075e84bf769f5c208927f03e35aaa471cdbf17f594ccc8976097"
+        },
+        "nonvacuity": "The positivity condition is satisfied at index one and at every subsequent natural number, making the claim an infinite family of instances.",
+        "preparer": "site-publication-2592470df71bec45896997401ac50ddf531158a3",
+        "reviewer": "site-review-aqzkJXy7CyNJ0Q5smGgfVUsszdFETqHiDKbcNIeRTCc",
+        "source_sha256": "efeb5d125399b854c6ffbce100ee0a33e023668c50363854a60e90cb31537791",
+        "target_digest": "d70954a5592aeec3f5da89acccceba9ad5e813f31a7afa5ec75b3688f0dfe9ba"
+      },
       "source": {
         "authors": [
           "Groux Roland"
@@ -34,7 +58,7 @@
         "revision": "2592470df71bec45896997401ac50ddf531158a3",
         "sha256": "efeb5d125399b854c6ffbce100ee0a33e023668c50363854a60e90cb31537791"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d70954a5592aeec3f5da89acccceba9ad5e813f31a7afa5ec75b3688f0dfe9ba"
     }
   }
