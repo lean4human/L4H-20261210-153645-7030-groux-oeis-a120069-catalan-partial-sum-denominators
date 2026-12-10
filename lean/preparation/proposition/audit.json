@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k equal to one the ordinary Catalan number is one, so the first summand agrees with the stated sequence.",
+      "clause": "catalan-definition",
+      "conclusion": "The term written C sub k in the source is the cast of catalan k in the sum, and the same function is used at n.",
+      "definitions": "The source uses A000108, whose binomial formula describes the ordinary Catalan sequence represented by Mathlib catalan.",
+      "dependencies": "Mathlib supplies the ordinary Catalan numbers and the natural-to-rational cast used in both expressions.",
+      "hypotheses": "The interval gives k at least one, and the rational cast is defined for every natural Catalan number.",
+      "nonvacuity": "Every admissible interval contains at least index one, so the Catalan definition is instantiated in every sum.",
+      "quantifiers": "The Catalan number is taken at each index k occurring in the interval from one through n.",
+      "scope_and_credit": "The A000108 definition supplies the shared sequence in the entry, and Groux uses it in the signed denominator conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is included and index zero lies outside the source offset and the Lean premise.",
+      "clause": "positive-index",
+      "conclusion": "The denominator equality is asserted for each n in the domain, using that n in both expressions.",
+      "definitions": "OEIS OFFSET gives first index one, and the Lean positivity premise expresses that same lower bound.",
+      "dependencies": "The index domain and positivity condition use the standard natural numbers and order.",
+      "hypotheses": "The sole premise on the natural index is 0 < n, with every positive index admitted.",
+      "nonvacuity": "The index one satisfies the premise, and there are admissible indices of arbitrarily large size.",
+      "quantifiers": "Every integer n at least one is represented uniquely as a natural n with 0 < n, and each such natural index is covered.",
+      "scope_and_credit": "The domain comes from A120069 OFFSET and applies to the denominator conjecture signed by Groux in FORMULA.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one the interval is the singleton containing one, and its weight has exponent zero.",
+      "clause": "rational-inclusive-sum",
+      "conclusion": "The Lean finite sum matches r(n) in COMMENTS and includes the weighted Catalan term indexed by n.",
+      "definitions": "A120069 divides each Catalan number by 2^(2*(k−1)), and the rational term in Lean uses the equal divisor 4^(k−1).",
+      "dependencies": "Mathlib supplies Finset.Icc, finite summation notation and rational numeric operations for the source sum.",
+      "hypotheses": "The inclusive interval ensures k at least one, so natural subtraction k−1 has the intended nonnegative value.",
+      "nonvacuity": "The interval is nonempty for every allowed n, and each rational power of four in a divisor is positive.",
+      "quantifiers": "For every positive n the finite sum ranges over each natural k from one through n, including both bounds.",
+      "scope_and_credit": "COMMENTS supplies the inclusive rational sum r(n), and FORMULA uses its denominator in Groux’s equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one both rational expressions equal one and their positive reduced denominators both equal one.",
+      "clause": "reduced-denominator",
+      "conclusion": "The two occurrences of .den take the reduced denominator of the entire sum and of the entire final term respectively.",
+      "definitions": "Rat.den returns the positive denominator of a rational expressed in lowest terms, which is the operation den in the frozen text.",
+      "dependencies": "The normalized rational representation in Mathlib supplies Rat.den for both sides of the equality.",
+      "hypotheses": "The weighted sum and the last weighted term are rationals whose denominators are defined throughout the domain.",
+      "nonvacuity": "Positive reduced denominators are defined for every rational, including the starting value at n equal to one.",
+      "quantifiers": "The denominator operator applies to both rational expressions at every admissible positive index n.",
+      "scope_and_credit": "A120069 applies denominator to r(n) written in lowest terms and to the last term in Groux’s signed conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first index the sum and the last summand coincide, giving denominator one as in the OEIS entry.",
+      "clause": "exact-denominator-equality",
+      "conclusion": "The Lean target compares exactly the two denominators by equality, with the single weighted summand at index n inside the right denominator.",
+      "definitions": "The left side is the reduced denominator of r(n), and the right side is the reduced denominator of C(n) scaled by four to the power n−1.",
+      "dependencies": "The target uses Mathlib definitions, and the fixed Trureturing result supplies a proof with the same positive-index signature.",
+      "hypotheses": "The only mathematical restriction is positivity of n, and the finite expressions require no convergence premise.",
+      "nonvacuity": "The n equal to one case is a valid instance, and the same equality is asserted without an upper cutoff.",
+      "quantifiers": "The universal equality compares the two specified denominators for each positive n and uses the same index on both sides.",
+      "scope_and_credit": "Groux signed this exact equality on December 11, 2010. Staunton’s February 2026 formula is a separate conjecture in FORMULA.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d923c980c4e2075e84bf769f5c208927f03e35aaa471cdbf17f594ccc8976097",
+  "repository": "lean4human/L4H-20261210-153645-7030-groux-oeis-a120069-catalan-partial-sum-denominators",
+  "reviewer_operation": "site-review-aqzkJXy7CyNJ0Q5smGgfVUsszdFETqHiDKbcNIeRTCc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A120069 names the ordinary Catalan sequence, sets the first index to one in OFFSET, defines the inclusive rational partial sum in COMMENTS, and specifies a(n) as its reduced denominator in FORMULA. Groux’s December 11, 2010 line equates that denominator to the reduced denominator of the last weighted summand for the full sequence. The frozen target covers the identical positive-index equality. The later signed A283208 formula is a separate conjecture about the same sequence.",
+  "source_digest": "efeb5d125399b854c6ffbce100ee0a33e023668c50363854a60e90cb31537791",
+  "target_id": "proposition"
+}

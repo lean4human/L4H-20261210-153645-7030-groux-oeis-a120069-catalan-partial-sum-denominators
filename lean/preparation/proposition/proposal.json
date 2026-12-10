@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C_k=\\frac{1}{k+1}\\binom{2k}{k}$ be the $k$th Catalan number.",
+      "id": "catalan-definition",
+      "lean_fragment": "(catalan k : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $n\\ge 1$",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All divisions and sums are in $\\mathbb{Q}$. The sum includes both indices $1$ and $n$.",
+      "id": "rational-inclusive-sum",
+      "lean_fragment": "(∑ k ∈ Finset.Icc 1 n, (catalan k : ℚ) / (4 : ℚ) ^ (k - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x\\in\\mathbb{Q}$, $\\operatorname{den}(x)$ is the positive denominator of $x$ in lowest terms.",
+      "id": "reduced-denominator",
+      "lean_fragment": "(∑ k ∈ Finset.Icc 1 n, (catalan k : ℚ) / (4 : ℚ) ^ (k - 1)).den =\n      ((catalan n : ℚ) / (4 : ℚ) ^ (n - 1)).den",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{den}\\!\\left(\\sum_{k=1}^{n}\\frac{C_k}{4^{k-1}}\\right)\n=\n\\operatorname{den}\\!\\left(\\frac{C_n}{4^{n-1}}\\right).\n$$",
+      "id": "exact-denominator-equality",
+      "lean_fragment": "(∑ k ∈ Finset.Icc 1 n, (catalan k : ℚ) / (4 : ℚ) ^ (k - 1)).den =\n      ((catalan n : ℚ) / (4 : ℚ) ^ (n - 1)).den",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2592470df71bec45896997401ac50ddf531158a3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the full positive-index denominator equality with an inclusive finite rational sum and two applications of Rat.den.",
+      "credit": "Groux Roland proposed the equality in Wolfdieter Lang’s OEIS entry A120069 on December 11, 2010. Pieter Mostert recorded the finite-sum identity in A119951, and Trureturing supplies the complete formal proof.",
+      "motivation": "The conjecture determines the exact reduced denominator of an entire weighted Catalan partial sum from its final summand.",
+      "statement": "Let $C_k=\\frac{1}{k+1}\\binom{2k}{k}$ be the $k$th Catalan number. Prove that for every integer $n\\ge 1$, the reduced denominator of the weighted partial sum through index $n$ equals the reduced denominator of its last term.\n\n$$\n\\operatorname{den}\\!\\left(\\sum_{k=1}^{n}\\frac{C_k}{4^{k-1}}\\right)\n=\n\\operatorname{den}\\!\\left(\\frac{C_n}{4^{n-1}}\\right).\n$$",
+      "title": "Groux’s denominator conjecture for weighted Catalan partial sums"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题用包含两端的有理数有限和及两次 Rat.den，表达涵盖所有正整数下标的分母等式。",
+      "credit": "Groux Roland 于 2010 年 12 月 11 日在 Wolfdieter Lang 编写的 OEIS A120069 条目中署名提出猜想。Pieter Mostert 在 A119951 记录了有限求和恒等式，Trureturing 提供完整形式化证明。",
+      "motivation": "这一猜想从最后一个加权卡塔兰数的既约分母确定整个部分和的既约分母。",
+      "statement": "设 $C_k=\\frac{1}{k+1}\\binom{2k}{k}$ 为第 $k$ 个卡塔兰数。证明对每个整数 $n\\ge 1$，前 $n$ 项加权和的既约分母等于末项的既约分母。\n\n$$\n\\operatorname{den}\\!\\left(\\sum_{k=1}^{n}\\frac{C_k}{4^{k-1}}\\right)\n=\n\\operatorname{den}\\!\\left(\\frac{C_n}{4^{n-1}}\\right).\n$$",
+      "title": "Groux 关于卡塔兰数加权部分和的分母猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153645-7030-groux-oeis-a120069-catalan-partial-sum-denominators",
+  "review_scope": {
+    "boundary_cases": "The starting index one gives a singleton sum with exponent zero and both denominators equal one.",
+    "correspondence": {
+      "conclusion": "The reduced denominator of the whole finite sum equals the reduced denominator of the nth weighted term.",
+      "correspondence": "The casts put the Catalan numbers in the rationals, Finset.Icc includes both ends, and Rat.den is applied to the two expressions in the source.",
+      "definitions": "A000108 gives ordinary Catalan numbers, COMMENTS defines the rational sum with weights 4 to the power 1−k, and FORMULA takes its reduced denominator.",
+      "hypotheses": "OFFSET starts at one and the signed formula applies to the sequence throughout its domain. The Lean premise 0 < n captures this domain.",
+      "reviewer": "site-review-aqzkJXy7CyNJ0Q5smGgfVUsszdFETqHiDKbcNIeRTCc",
+      "scope": "The target covers Groux’s whole positive-index conjecture. The adjacent entry signed by Staunton gives a separate formula involving A283208.",
+      "source_statement": "A120069 FORMULA records Groux’s conjecture that a(n) is the reduced denominator of the nth weighted Catalan term, with a(n) defined by the sum in COMMENTS."
+    },
+    "dependencies": "The statement uses Mathlib catalan, the inclusive finite interval, rational operations and Rat.den. The fixed Trureturing declaration proves the resulting equality.",
+    "domains": "Natural n constrained by 0 < n represents the positive integer indices. All weighted terms and their sum belong to the rational numbers.",
+    "nonvacuity": "The positivity condition is satisfied at index one and at every subsequent natural number, making the claim an infinite family of instances.",
+    "preparer": "site-publication-2592470df71bec45896997401ac50ddf531158a3",
+    "reviewer": "site-review-aqzkJXy7CyNJ0Q5smGgfVUsszdFETqHiDKbcNIeRTCc",
+    "source_sha256": "efeb5d125399b854c6ffbce100ee0a33e023668c50363854a60e90cb31537791",
+    "target_digest": "d70954a5592aeec3f5da89acccceba9ad5e813f31a7afa5ec75b3688f0dfe9ba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Groux Roland"
+    ],
+    "locator": "OEIS A120069, FORMULA, the conjecture signed by Groux Roland on December 11, 2010. COMMENTS defines the finite rational partial sum in lowest terms. OFFSET sets the first index to 1.",
+    "path": "README.md",
+    "prior_credit": "Groux Roland proposed this equality on December 11, 2010 in the OEIS entry authored by Wolfdieter Lang. Pieter Mostert recorded the finite-sum identity used in the proof in A119951 on October 12, 2012. The cited fixed Trureturing theorem result proves the full conjecture in Lean.",
+    "revision": "2592470df71bec45896997401ac50ddf531158a3",
+    "sha256": "efeb5d125399b854c6ffbce100ee0a33e023668c50363854a60e90cb31537791"
+  },
+  "source_digest": "efeb5d125399b854c6ffbce100ee0a33e023668c50363854a60e90cb31537791",
+  "sources": {
+    "README.md": {
+      "sha256": "efeb5d125399b854c6ffbce100ee0a33e023668c50363854a60e90cb31537791"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    (∑ k ∈ Finset.Icc 1 n, (catalan k : ℚ) / (4 : ℚ) ^ (k - 1)).den =\n      ((catalan n : ℚ) / (4 : ℚ) ^ (n - 1)).den\n",
+    "state": "preparing",
+    "target_digest": "d70954a5592aeec3f5da89acccceba9ad5e813f31a7afa5ec75b3688f0dfe9ba"
+  },
+  "target_id": "proposition"
+}
